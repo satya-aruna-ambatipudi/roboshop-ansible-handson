@@ -23,7 +23,11 @@
       state: present
 
   - name: Update the auth credentials
-    ansible.mysql.mysql_user:
+    community.mysql.mysql_user:
       name: root
-      password: "{{ mysql_root_password }}"
+      host: localhost
+      plugin: caching_sha2_password
+      plugin_auth_string: "{{ mysql_root_password }}"
+      login_unix_socket: /var/lib/mysql/mysql.sock
       state: present
+
