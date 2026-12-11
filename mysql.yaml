@@ -17,10 +17,12 @@
       state: started
       enabled: yes
 
-  - name: Install PyMySQL on RHEL-family host
-    ansible.builtin.dnf:
-      name: python3-PyMySQL
-      state: present
+  # Required to update mysql root password through ansible
+  
+  # - name: Install PyMySQL on RHEL-family host
+  #   ansible.builtin.dnf:
+  #     name: python3-PyMySQL
+  #     state: present
 
   # - name: Update the auth credentials
   #   community.mysql.mysql_user:
@@ -28,18 +30,12 @@
   #     host: localhost
   #     plugin: caching_sha2_password
   #     plugin_auth_string: "{{ mysql_root_password }}"
+  #     login_user: root
+  #     login_password: "{{ mysql_root_password }}"
   #     login_unix_socket: /var/lib/mysql/mysql.sock
+  #     check_implicit_admin: true
   #     state: present
+  #   no_log: true
 
-  - name: Update the auth credentials
-    community.mysql.mysql_user:
-      name: root
-      host: localhost
-      plugin: caching_sha2_password
-      plugin_auth_string: "{{ mysql_root_password }}"
-      login_user: root
-      login_password: "{{ mysql_root_password }}"
-      login_unix_socket: /var/lib/mysql/mysql.sock
-      check_implicit_admin: true
-      state: present
-    no_log: true
+  - name: Update mysql root password 
+    ansible.builtin.command: mysql_secure_installation --set-root-pass "{{ mysql_root_password }}"
