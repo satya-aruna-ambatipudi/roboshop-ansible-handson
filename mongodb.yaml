@@ -3,14 +3,13 @@
   become: true
 
   tasks:
-  - name: Copy mongo repo t repos folder
+  - name: Copy mongo repo to repos folder
     ansible.builtin.copy:
       src: mongo.repo
       dest: /etc/yum.repos.d/mongo.repo
 
   - name: Install mongodb server
     ansible.builtin.package:
-      name: mongo-org
+      name: mongodb-org
       state: present
 
-  
