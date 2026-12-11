@@ -19,5 +19,5 @@
 
   - name: Update the auth credentials
     ansible.mysql.mysql_user:
-      login_user: root
-      login_password: "{{ mysql_root_password }}"
+      name: root
+      password: "{{ mysql_root_password }}"
