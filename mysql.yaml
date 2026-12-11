@@ -17,6 +17,11 @@
       state: started
       enabled: yes
 
+  - name: Install PyMySQL on RHEL-family host
+    ansible.builtin.dnf:
+      name: python3-PyMySQL
+      state: present
+
   - name: Update the auth credentials
     ansible.mysql.mysql_user:
       name: root
