@@ -1,4 +1,3 @@
-project: roboshop
 region: us-east-1
 environment: dev
 instances: ['mongodb','redis','mysql','rabbitmq']
