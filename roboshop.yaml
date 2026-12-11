@@ -10,7 +10,7 @@
   - name: Create EC2 instances on AWS
     amazon.aws.ec2_instance:
       name: "{{ project }}-{{ item }}"
-      ami_id: "{{ ami_id }}"
+      image_id: "{{ ami_id }}"
       instance_type: "{{ instance_type }}"
       security_groups: 
       - "{{ project }}-common"
