@@ -7,6 +7,13 @@
   vars_files:
     - "{{ project }}-vars.yaml"
   tasks:
+  - name: Install boto3 and botocore
+    ansible.builtin.pip:
+      name:
+        - boto3
+        - botocore
+      executable: pip3.9
+      
   - name: Create EC2 instances on AWS
     amazon.aws.ec2_instance:
       name: "{{ project }}-{{ item }}"
