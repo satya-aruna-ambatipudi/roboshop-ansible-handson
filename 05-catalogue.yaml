@@ -80,9 +80,9 @@
     shell: mongosh --host "{{ mongodb_host }}" </app/db/master-data.js
     when: products_output.stdout | int == 0
 
-  - name: Systemctl deamon reload
+  - name: Systemctl daemon reload
     systemd_service:
-      deamon_reload: true
+      daemon_reload: true
 
   - name: Enable and restart service
     service:
