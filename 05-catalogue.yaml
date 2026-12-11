@@ -75,4 +75,18 @@
   - name: Print products_output
     debug:
       msg: "{{ products_output }}"
+
+  - name: Load products
+    shell: mongosh --host "{{ mongodb_host }}" </app/db/master-data.js
+    when: products_output.stdout | int == 0
+
+  - name: Systemctl deamon reload
+    systemd_service:
+      deamon_reload: true
+
+  - name: Enable and restart service
+    service:
+      name: catalogue
+      state: restarted
+      enabled: yes
       
