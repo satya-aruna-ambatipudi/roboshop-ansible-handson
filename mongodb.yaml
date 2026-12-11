@@ -1,0 +1,16 @@
+- name: Configure mongodb server
+  hosts: mongodb
+  become: true
+
+  tasks:
+  - name: Copy mongo repo t repos folder
+    ansible.builtin.copy:
+      src: mongo.repo
+      dest: /etc/yum.repos.d/mongo.repo
+
+  - name: Install mongodb server
+    ansible.builtin.package:
+      name: mongo-org
+      state: present
+
+  
