@@ -1,7 +1,6 @@
 - name: Create EC2 instances and R53 records
   hosts: local
   connection: local
-  become: yes
   vars:
     project: roboshop
   vars_files:
@@ -19,9 +18,9 @@
       name: "{{ project }}-{{ item }}"
       image_id: "{{ ami_id }}"
       instance_type: "{{ instance_type }}"
-      # security_groups: 
-      # - "{{ project }}-common"
-      # - "{{ project }}-{{ item }}"
+      security_groups: 
+      - "{{ project }}-common"
+      - "{{ project }}-{{ item }}"
       region: "{{ region }}"
     loop: "{{ instances }}"
     when: action == "create"
