@@ -68,5 +68,11 @@
       name: mongodb-mongosh 
       state: present
 
-  - name: 
+  - name: Check if products are loaded
+    command: mongosh --host "{{ mongodb_host }}" --quiet --eval 'db.getSiblingDB("catalogue").products.countDocuments()'
+    register: products_output
 
+  - name: Print products_output
+    debug:
+      msg: "{{ products_output }}"
+      
