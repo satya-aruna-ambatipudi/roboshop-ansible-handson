@@ -45,6 +45,8 @@
       state: absent
       zone: "{{ domain_name }}"
       record: "{{ item }}.{{ domain_name }}"
+      type: A
+      ttl: 1
     loop: "{{ instances }}"
     when: action == "delete"
 
