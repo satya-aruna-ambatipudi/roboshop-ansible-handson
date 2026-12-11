@@ -42,5 +42,19 @@
     get_url:
       url: https://raw.githubusercontent.com/daws-92s/roboshop-documentation/refs/heads/main/artifacts/catalogue-v4.zip
       dest: /tmp/catalogue.zip
-      
+
+  - name: Unrchive the catalogue.zip file on the remote server
+    unarchive:
+      src: /tmp/catalogue.zip
+      dest: /app
+      remote_src: yes
+
+  - name: Install dependencies
+    community.general.npm:
+      path: /app
+
+  - name: Configure systemD service for catalogue
+    template:
+      src: catalogue.service
+      dest: /etc/systemd/system/catalogue.service
 
