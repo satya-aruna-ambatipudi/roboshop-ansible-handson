@@ -82,7 +82,7 @@
 
   - name: Systemctl daemon reload
     systemd_service:
-      daemon_reload: true
+      daemon-reload: true
 
   - name: Enable and restart service
     service:
