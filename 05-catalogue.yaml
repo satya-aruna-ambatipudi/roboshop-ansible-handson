@@ -1,0 +1,30 @@
+- name: Install and configure catalogue
+  hosts: catalogue
+  become: yes
+
+  tasks:
+  - name: Disable nodejs
+    command: dnf module disable nodejs -y
+
+  - name: Enable nodejs version 24
+    command: dnf module enable nodejs:24 -y
+
+  - name: Install nodejs
+    dnf:
+      name: nodejs
+      state: present
+
+  - name: Create system user
+    user:
+      name: roboshop
+      system: true
+      create_home: false
+      home: /app
+      shell: /sbin/nologin
+      comment: "roboshop system user"
+
+  - name: Create application directory
+    file:
+      path: /app
+      state: directory
+
