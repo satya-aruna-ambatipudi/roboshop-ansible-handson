@@ -36,7 +36,7 @@
     file:
       path: "{{ item }}"
       state: absent
-    loop: "{{ directory_content.file }}"
+    loop: "{{ directory_content.files }}"
 
   - name: Download the frontend.zip 
     get_url:
