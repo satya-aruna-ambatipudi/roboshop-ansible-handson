@@ -38,30 +38,30 @@
       state: absent
     loop: "{{ directory_content.file }}"
 
-- name: Download the frontend.zip 
-  get_url:
-    url: https://raw.githubusercontent.com/daws-92s/roboshop-documentation/refs/heads/main/artifacts/frontend-v4.zip
-    dest: /tmp/frontend.zip
+  - name: Download the frontend.zip 
+    get_url:
+      url: https://raw.githubusercontent.com/daws-92s/roboshop-documentation/refs/heads/main/artifacts/frontend-v4.zip
+      dest: /tmp/frontend.zip
 
-- name: Unrchive the frontend.zip file on the remote server
-  unarchive:
-    src: /tmp/frontend.zip
-    dest: /usr/share/nginx/html/
-    remote_src: yes
+  - name: Unrchive the frontend.zip file on the remote server
+    unarchive:
+      src: /tmp/frontend.zip
+      dest: /usr/share/nginx/html/
+      remote_src: yes
 
-- name: Configure reoboshop configuration file for nginx
-  template:
-    src: roboshop.conf.j2
-    dest: /etc/nginx/default.d/roboshop.conf
-  register: site_config
+  - name: Configure reoboshop configuration file for nginx
+    template:
+      src: roboshop.conf.j2
+      dest: /etc/nginx/default.d/roboshop.conf
+    register: site_config
 
-- name: Test full Nginx configuration
-  ansible.builtin.command: nginx -t
-  changed_when: false
-  when: site_config.changed
+  - name: Test full Nginx configuration
+    ansible.builtin.command: nginx -t
+    changed_when: false
+    when: site_config.changed
 
-- name: Enable and restart service
-  service:
-    name: nginx
-    state: restarted
+  - name: Enable and restart service
+    service:
+      name: nginx
+      state: restarted
 
