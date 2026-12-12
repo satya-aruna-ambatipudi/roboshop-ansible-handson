@@ -1,0 +1,10 @@
+nohup 01-mongodb.yaml >	/home/ec2-user/roboshop-logs/01-mongodb.log 2>&1 < /dev/null &
+nohup 02-redis.yaml > /home/ec2-user/roboshop-logs/02-redis.log 2>&1 < /dev/null &
+nohup 03-mysql.yaml > /home/ec2-user/roboshop-logs/03-mysql.log 2>&1 < /dev/null &
+nohup 04-rabbitmq.yaml > /home/ec2-user/roboshop-logs/04-rabbitmq.log 2>&1 < /dev/null &
+nohup 05-catalogue.yaml > /home/ec2-user/roboshop-logs/05-catalogue.log 2>&1 < /dev/null &
+nohup 06-user.yaml > /home/ec2-user/roboshop-logs/06-user.log 2>&1 < /dev/null &
+nohup 07-cart.yaml > /home/ec2-user/roboshop-logs/07-cart.log 2>&1 < /dev/null &
+nohup 08-shipping.yaml > /home/ec2-user/roboshop-logs/08-shipping.log 2>&1 < /dev/null &
+nohup 09-payment.yaml > /home/ec2-user/roboshop-logs/09-payment.log 2>&1 < /dev/null &
+nohup 10-frontend.yaml > /home/ec2-user/roboshop-logs/10-frontend.log 2>&1 < /dev/null &
