@@ -63,7 +63,7 @@
     loop: "{{ instances }}"
     when: action == "delete"
 
-  - name: Delete Route53 record for frontend public ip
+  - name: Delete Route53 record for frontend
     amazon.aws.route53:
       state: absent
       zone: "{{ domain_name }}"
@@ -71,7 +71,7 @@
       type: A
       ttl: 1
     loop: "{{ instances }}"
-    when: action == "delete" and item.item == "frontend"
+    when: action == "delete" and item == "frontend"
 
   - name: Delete EC2 instances
     amazon.aws.ec2_instance:
