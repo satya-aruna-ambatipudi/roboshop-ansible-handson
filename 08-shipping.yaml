@@ -87,19 +87,19 @@
     args: 
       chdir: /app  
 
-#   - name: Check if Cities data exist or not
-#     command: mysql -h "{{ mysql_host }}" -u root  -p{{ mysql_root_password }} -N -B -e "SELECT COUNT(*) FROM cities.cities;" 
-#     register: cities_count
-#  #   ignore_errors: true
-#     tags:
-#     - mysql
-
-  - name: check cities data exist or not
-    command: mysql -h "{{ mysql_host }}" -u root -p{{ mysql_root_password }} -N -B -e "SELECT COUNT(*) FROM cities.cities;"
+  - name: Check if Cities data exist or not
+    command: mysql -h "{{ mysql_host }}" -u root  -p{{ mysql_root_password }} -N -B -e "SELECT COUNT(*) FROM cities.cities;" 
     register: cities_count
     ignore_errors: true
     tags:
     - mysql
+
+  # - name: check cities data exist or not
+  #   command: mysql -h "{{ mysql_host }}" -u root -p{{ mysql_root_password }} -N -B -e "SELECT COUNT(*) FROM cities.cities;"
+  #   register: cities_count
+  #   ignore_errors: true
+  #   tags:
+  #   - mysql
     
   - name: Print cities_count
     debug:
