@@ -21,7 +21,7 @@
       create_home: false
       home: /app
       shell: /sbin/nologin
-      comment: "roboshop system cart"
+      comment: "roboshop system user"
 
   - name: Remove existing app directory
     file:

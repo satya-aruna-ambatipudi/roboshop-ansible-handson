@@ -5,6 +5,7 @@
     project: roboshop
   vars_files:
     - "{{ project }}-vars.yaml"
+
   tasks:
   - name: Install boto3 and botocore
     ansible.builtin.pip:
@@ -40,6 +41,18 @@
     loop: "{{ ec2_output.results }}"
     when: action == "create"
 
+  - name: Create R53 records for frontend with publlic IP
+    amazon.aws.route53:
+      state: present
+      zone: "{{ domain_name }}"
+      record: "{{ domain_name }}" # asadaws2026.online
+      type: A
+      ttl: 1
+      value: "{{ item.instances[0].public_ip_address }}"
+      overwrite: true
+    loop: "{{ ec2_output.results }}"
+    when: action == "create" and {{ item.item }} == "frontend"
+
   - name: Delete Route53 records
     amazon.aws.route53:
       state: absent
@@ -49,6 +62,16 @@
       ttl: 1
     loop: "{{ instances }}"
     when: action == "delete"
+
+  - name: Delete Route53 record for frontend public ip
+    amazon.aws.route53:
+      state: absent
+      zone: "{{ domain_name }}"
+      record: "{{ domain_name }}"
+      type: A
+      ttl: 1
+    loop: "{{ instances }}"
+    when: action == "delete" and {{ item.item }} == "frontend"
 
   - name: Delete EC2 instances
     amazon.aws.ec2_instance:

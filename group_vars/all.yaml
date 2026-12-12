@@ -7,3 +7,8 @@ rabbitmq_host: rabbitmq.asadaws2026.online
 catalogue_host: catalogue.asadaws2026.online
 user_host: user.asadaws2026.online
 cart_host: cart.asadaws2026.online
+shipping_host: shipping.asadaws2026.online
+payment_host: payment.asadaws2026.online
+mysql_root_password: RoboShop@1
+rabbitmq_user: roboshop
+rabbitmq_password: roboshop123

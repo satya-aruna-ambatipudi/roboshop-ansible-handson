@@ -1,6 +1,6 @@
 region: us-east-1
 environment: dev
-instances: ['mongodb','redis','mysql','rabbitmq']
+instances: ['mongodb','redis','mysql','rabbitmq','catalogue','user','cart','shipping','payment','frontend']
 action: create 
 domain_name: asadaws2026.online
 ami_id: ami-0055977a6e828a4f4
